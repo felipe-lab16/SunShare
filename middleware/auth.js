@@ -1,0 +1,1 @@
+// confere o token JWT e o tipo de usuario
