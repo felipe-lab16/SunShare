@@ -1,0 +1,13 @@
+<header class="menu">
+  <a href="/" class="logo">☀ SunShare</a>
+  <nav>
+    <% if (usuario) { %>
+      <span>Olá, <%= usuario.nome %></span>
+      <a href="/<%= usuario.tipo %>">Início</a>
+      <a href="/sair">Sair</a>
+    <% } else { %>
+      <a href="/login">Entrar</a>
+      <a href="/cadastro">Criar conta</a>
+    <% } %>
+  </nav>
+</header>
