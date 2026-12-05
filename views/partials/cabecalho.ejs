@@ -9,3 +9,5 @@
 <body>
 <%- include('menu') %>
 <main>
+<% if (flash.sucesso) { %><p class="sucesso"><%= flash.sucesso %></p><% } %>
+<% if (flash.erro) { %><p class="erro"><%= flash.erro %></p><% } %>
