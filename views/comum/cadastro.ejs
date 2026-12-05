@@ -1,0 +1,22 @@
+<%- include('../partials/cabecalho') %>
+
+<section class="caixa">
+  <h1>Criar conta</h1>
+  <% if (erro) { %><p class="erro"><%= erro %></p><% } %>
+  <form method="POST" action="/cadastro">
+    <label>Nome <input name="nome" required></label>
+    <label>E-mail <input name="email" type="email" required></label>
+    <label>Senha <input name="senha" type="password" required></label>
+    <label>Cidade <input name="cidade"></label>
+    <label>Tipo de conta
+      <select name="tipo" required>
+        <option value="consumidor">Consumidor (quero comprar energia)</option>
+        <option value="gerador">Gerador (quero vender energia)</option>
+      </select>
+    </label>
+    <button>Cadastrar</button>
+  </form>
+  <p>Já tem conta? <a href="/login">Entrar</a></p>
+</section>
+
+<%- include('../partials/rodape') %>
