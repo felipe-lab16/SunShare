@@ -21,6 +21,9 @@ app.use(session({
 // Deixa o usuário logado disponível em todas as views
 app.use((req, res, next) => {
   res.locals.usuario = req.session.usuario || null;
+  // Mensagem de sucesso/erro guardada pelo controller antes de um redirect
+  res.locals.flash = req.session.flash || {};
+  delete req.session.flash;
   next();
 });
 
@@ -28,6 +31,7 @@ app.use((req, res, next) => {
 app.use('/', require('./routes/contaRoutes'));
 app.use('/consumidor', require('./routes/consumidorRoutes'));
 app.use('/gerador', require('./routes/geradorRoutes'));
+app.use('/', require('./routes/comumRoutes'));
 
 // Página não encontrada
 app.use((req, res) => res.status(404).send('Página não encontrada'));
