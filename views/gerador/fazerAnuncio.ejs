@@ -1,0 +1,68 @@
+<%- include('../partials/cabecalho') %>
+
+<section class="caixa">
+  <h1>Fazer Anúncio</h1>
+
+  <h2>1. Cadastrar Novo Plano</h2>
+  <form method="POST" action="/gerador/planos">
+    <label>Nome do plano
+      <input name="nome" required>
+    </label>
+    <label>Capacidade (kWh)
+      <input type="number" name="capacidade_kwh" step="0.01" min="1" required>
+    </label>
+    <label>Preço do plano (R$)
+      <input type="number" name="preco_plano" step="0.01" min="0" required>
+    </label>
+    <button>Criar plano</button>
+  </form>
+
+  <hr>
+
+  <h2>2. Publicar Anúncio</h2>
+  <form method="POST" action="/gerador/anuncios">
+    <label>Título
+      <input name="titulo" required>
+    </label>
+    <label>Descrição
+      <textarea name="descricao" required></textarea>
+    </label>
+    <% if (typeof planos !== 'undefined' && planos.length > 0) { %>
+      <label>Plano
+        <select name="plano_id" required>
+          <% planos.forEach(p => { %>
+            <option value="<%= p.id %>">
+              <%= p.nome %> — <%= p.capacidade_kwh %> kWh (R$ <%= Number(p.preco_plano).toFixed(2) %>)
+            </option>
+          <% }) %>
+        </select>
+      </label>
+    <% } %>
+    <button>Publicar anúncio</button>
+  </form>
+
+  <% if (typeof anuncios !== 'undefined' && anuncios.length > 0) { %>
+    <hr>
+    <h2>Meus Anúncios</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Descrição</th>
+          <th>Plano</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% anuncios.forEach(a => { %>
+          <tr>
+            <td><%= a.titulo %></td>
+            <td><%= a.descricao || '-' %></td>
+            <td><%= a.plano ? a.plano.nome : '-' %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
+
+<%- include('../partials/rodape') %>

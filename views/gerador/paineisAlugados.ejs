@@ -1,0 +1,84 @@
+<%- include('../partials/cabecalho') %>
+
+<section class="caixa">
+  <h1>Painéis Alugados</h1>
+
+  <h2>Cadastrar Novo Painel</h2>
+  <form method="POST" action="/gerador/paineis">
+    <label>Capacidade (kWh)
+      <input type="number" name="capacidade" step="0.01" min="1" required>
+    </label>
+    <button>Adicionar painel</button>
+  </form>
+
+  <h2>Meus Painéis</h2>
+  <% if (!paineis || paineis.length === 0) { %>
+    <p>Nenhum painel cadastrado.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Capacidade</th>
+          <th>Status</th>
+          <th>Alterar Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% paineis.forEach(p => { %>
+          <tr>
+            <td><%= p.id %></td>
+            <td><%= p.capacidade %> kWh</td>
+            <td><%= p.status %></td>
+            <td>
+              <form method="POST" action="/gerador/paineis/<%= p.id %>/status">
+                <select name="status">
+                  <option value="disponivel" <%= p.status === 'disponivel' ? 'selected' : '' %>>Disponível</option>
+                  <option value="alugado" <%= p.status === 'alugado' ? 'selected' : '' %>>Alugado</option>
+                </select>
+                <button>Atualizar</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+
+  <h2>Contratos Ativos / Registrar Consumo</h2>
+  <% if (!contratos || contratos.length === 0) { %>
+    <p>Nenhum contrato encontrado.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Consumidor</th>
+          <th>Início</th>
+          <th>Fim</th>
+          <th>Status</th>
+          <th>Lançar Consumo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% contratos.forEach(c => { %>
+          <tr>
+            <td><%= c.consumidor ? c.consumidor.nome : '-' %></td>
+            <td><%= c.data_inicio %></td>
+            <td><%= c.data_final %></td>
+            <td><%= c.status %></td>
+            <td>
+              <form method="POST" action="/gerador/contratos/<%= c.id %>/consumo">
+                <label>Mês <input type="month" name="mes" required></label>
+                <label>kWh <input type="number" name="kwh" step="0.01" min="0" required></label>
+                <label>Gasto Total (R$) <input type="number" name="gasto_total" step="0.01" min="0" required></label>
+                <button>Registrar</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
+
+<%- include('../partials/rodape') %>

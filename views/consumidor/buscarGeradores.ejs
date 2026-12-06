@@ -1,0 +1,37 @@
+<%- include('../partials/cabecalho') %>
+
+<section class="caixa">
+  <h1>Buscar Geradores</h1>
+
+  <form method="GET" action="/consumidor/geradores">
+    <label>Buscar por nome ou cidade
+      <input name="busca" value="<%= typeof busca !== 'undefined' ? busca : '' %>">
+    </label>
+    <button>Buscar</button>
+  </form>
+
+  <% if (!geradores || geradores.length === 0) { %>
+    <p>Nenhum gerador encontrado.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Cidade</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% geradores.forEach(g => { %>
+          <tr>
+            <td><%= g.nome %></td>
+            <td><%= g.cidade || '-' %></td>
+            <td><a href="/consumidor/geradores/<%= g.id %>">Ver perfil</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
+
+<%- include('../partials/rodape') %>

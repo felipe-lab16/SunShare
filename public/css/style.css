@@ -1,55 +1,685 @@
-* { box-sizing: border-box; }
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+:root {
+  /* Paleta Sun Share */
+  --azul-escuro: #0b1b3b;
+  --azul-medio: #1e3a8a;
+  --azul-card: #11274f;
+  --azul-claro: #5b8def;
+  --amarelo: #fbbf24;
+  --amarelo-hover: #fcd05c;
+  --branco: #ffffff;
+  --texto: #f1f5ff;
+  --texto-suave: #a9b8d9;
+  --borda: rgba(91, 141, 239, 0.22);
+  --raio: 20px;
+  --raio-campo: 14px;
+  --margem: clamp(18px, 4vw, 56px); /* respiro lateral que cresce com a tela */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  background: #f7f7f2;
-  color: #222;
-}
-
-.menu {
+  background-color: var(--azul-escuro);
+  color: var(--texto);
+  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  text-align: left;
+}
+
+/* ===== Tela cheia: nada de largura máxima de celular ===== */
+header, main, footer, .caixa {
+  width: 100%;
+  max-width: none;
+}
+
+/* ===== Cabeçalho: logo/título à esquerda, links à direita ===== */
+header {
+  display: flex;
   align-items: center;
-  padding: 12px 24px;
-  background: #1f6f43;
-  color: #fff;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 16px var(--margem);
+  background-color: rgba(11, 27, 59, 0.92);
+  backdrop-filter: blur(10px);
+  color: var(--branco);
+  font-weight: 700;
+  font-size: 1.1rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--borda);
 }
-.menu a { color: #fff; text-decoration: none; margin-left: 16px; }
-.menu .logo { font-weight: bold; font-size: 1.2rem; margin-left: 0; }
 
-main { max-width: 900px; margin: 32px auto; padding: 0 16px; }
+header a {
+  color: var(--texto-suave);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
 
+header a:hover {
+  color: var(--amarelo);
+  border-bottom-color: var(--amarelo);
+}
+
+/* ===== Área principal ===== */
 .caixa {
-  max-width: 400px;
-  margin: 0 auto;
-  background: #fff;
-  padding: 24px;
-  border-radius: 8px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, .1);
+  flex: 1;
+  padding: clamp(24px, 4vw, 48px) var(--margem) 56px;
+  background:
+    radial-gradient(circle 420px at 100% 0%, rgba(251, 191, 36, 0.16), transparent 70%),
+    var(--azul-escuro);
 }
 
-form { display: flex; flex-direction: column; gap: 12px; }
-label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
-input, select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
+h1 {
+  font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 10px;
+  color: var(--branco);
+}
 
-button {
-  padding: 10px;
+h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 32px 0 14px;
+  color: var(--branco);
+}
+
+p {
+  margin-bottom: 10px;
+  line-height: 1.65;
+  font-size: 0.97rem;
+  color: var(--texto-suave);
+  max-width: 62ch; /* linha confortável de leitura */
+}
+
+p strong {
+  color: var(--amarelo);
+  font-weight: 600;
+}
+
+hr {
   border: none;
-  border-radius: 4px;
-  background: #f2a900;
-  color: #222;
-  font-weight: bold;
-  cursor: pointer;
+  border-top: 1px solid var(--borda);
+  margin: 28px 0;
 }
-button:hover { background: #d99700; }
 
-.erro { color: #b00020; background: #fde7ea; padding: 8px; border-radius: 4px; }
+/* ===== Menu inicial: grade que preenche a tela ===== */
+nav ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
 
-.card {
-  background: #fff;
-  padding: 16px;
-  border-radius: 8px;
-  margin-bottom: 12px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, .1);
+nav ul li a {
+  display: flex;
+  align-items: flex-end;        /* texto no canto inferior esquerdo */
+  justify-content: space-between;
+  text-align: left;
+  min-height: 112px;
+  padding: 18px 20px;
+  background: linear-gradient(160deg, var(--azul-card), #0e2145);
+  color: var(--texto);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: var(--raio);
+  border: 1px solid var(--borda);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.12s, border-color 0.2s;
+}
+
+/* faixa de sol no topo de cada card */
+nav ul li a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 4px;
+  background: var(--amarelo);
+  border-radius: 0 0 4px 0;
+}
+
+nav ul li a::after {
+  content: "›";
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--amarelo);
+}
+
+nav ul li a:hover {
+  border-color: var(--amarelo);
+}
+
+nav ul li a:active {
+  transform: scale(0.98);
+}
+
+/* Cartão de destaque (class="destaque") */
+.destaque {
+  background: linear-gradient(135deg, var(--azul-medio), #17306e);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: clamp(20px, 3vw, 32px);
+  margin: 20px 0;
+}
+
+/* ===== Formulários ===== */
+form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px 20px;
+  margin-top: 16px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 1rem;
+  border: 1.5px solid var(--borda);
+  border-radius: var(--raio-campo);
+  background-color: var(--azul-card);
+  color: var(--texto);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #6f82ad;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--amarelo);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.22);
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+select option {
+  background-color: var(--azul-card);
+  color: var(--texto);
+}
+
+/* Em telas largas: campos em 2 colunas; textarea ocupa a linha toda */
+@media (min-width: 760px) {
+  form {
+    grid-template-columns: 1fr 1fr;
+    max-width: 880px;
+  }
+
+  form > textarea,
+  form > label:has(textarea),
+  form > button,
+  form > .acoes {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ===== Botões ===== */
+button {
+  min-height: 50px;
+  padding: 12px 28px;
+  background-color: var(--amarelo);
+  color: #1a1405;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background-color: var(--amarelo-hover);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Celular: o botão principal do formulário fica fixo na base da tela,
+   sempre ao alcance do polegar */
+@media (max-width: 759px) {
+  form > button:last-child {
+    position: sticky;
+    bottom: 16px;
+    width: 100%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    z-index: 50;
+  }
+}
+
+/* PC: botão com largura própria, alinhado à esquerda */
+@media (min-width: 760px) {
+  form > button {
+    justify-self: start;
+    min-width: 220px;
+  }
+}
+
+/* Botão secundário (contorno branco): class="secundario" */
+button.secundario,
+.botao-secundario {
+  background-color: transparent;
+  color: var(--branco);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+}
+
+button.secundario:hover,
+.botao-secundario:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Grupo de botões lado a lado: <div class="acoes"> ... </div> */
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.acoes > button {
+  flex: 1 1 180px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--azul-claro);
+  outline-offset: 2px;
+}
+
+/* ===== Tabelas em largura total ===== */
+table {
+  display: table;               /* tabela de verdade: estica até a borda */
+  width: 100%;
+  border-collapse: separate;    /* permite cantos arredondados sem overflow */
+  border-spacing: 0;
+  background-color: var(--azul-card);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  margin-top: 16px;
+}
+
+/* cantos arredondados nos cabeçalhos */
+thead th:first-child { border-top-left-radius: calc(var(--raio) - 1px); }
+thead th:last-child  { border-top-right-radius: calc(var(--raio) - 1px); }
+
+th, td {
+  padding: 14px 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--borda);
+  font-size: 0.9rem;
+}
+
+/* Celular: menos espaço interno para caber sem rolar */
+@media (max-width: 600px) {
+  th, td {
+    padding: 10px 12px;
+    font-size: 0.82rem;
+  }
+}
+
+/* Opcional: tabela estreita e centralizada (class="tabela-estreita") */
+table.tabela-estreita {
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+th {
+  background-color: var(--azul-medio);
+  color: var(--branco);
+  font-weight: 600;
+}
+
+tbody tr:hover td {
+  background-color: rgba(251, 191, 36, 0.06);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+td form {
+  display: flex;
+  margin-top: 0;
+  gap: 6px;
+}
+
+td button {
+  min-height: 34px;
+  min-width: 0;
+  padding: 6px 16px;
+  font-size: 0.82rem;
+  box-shadow: none;
+  position: static;
+}
+
+/* ===== Links e rodapé ===== */
+a {
+  color: var(--azul-claro);
+  font-weight: 600;
+}
+
+footer {
+  padding: 20px var(--margem);
+  font-size: 0.82rem;
+  color: var(--texto-suave);
+  background-color: #08142e;
+  border-top: 1px solid var(--borda);
+  text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =====================================================
+   PÁGINAS CENTRALIZADAS (início, entrar, cadastro)
+   Use: <div class="caixa centro"> ... </div>
+   ===================================================== */
+
+/* brilho de sol atrás do cartão */
+body:has(.centro) {
+  background:
+    radial-gradient(circle 520px at 50% 38%, rgba(251, 191, 36, 0.14), transparent 70%),
+    var(--azul-escuro);
+}
+
+/* o retângulo: centralizado na horizontal e na vertical */
+.caixa.centro {
+  flex: 0 1 auto;
+  width: calc(100% - 2 * var(--margem));
+  max-width: 460px;
+  margin: auto;                 /* centraliza nos dois eixos dentro do body */
+  padding: clamp(28px, 5vw, 44px);
+  background: linear-gradient(160deg, var(--azul-card), #0d2147);
+  border: 1px solid var(--borda);
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.centro p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.centro h1 {
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+}
+
+/* menu em coluna única, cards mais compactos */
+.centro nav ul {
+  grid-template-columns: 1fr;
+}
+
+.centro nav ul li a {
+  min-height: 60px;
+  align-items: center;
+}
+
+/* formulário em uma coluna, campos e botão na largura do cartão */
+.centro form {
+  grid-template-columns: 1fr;
+  max-width: none;
+  text-align: left;
+}
+
+.centro form > button {
+  justify-self: stretch;
+  width: 100%;
+  min-width: 0;
+  position: static;
+  box-shadow: none;
+}
+
+.centro .acoes {
+  justify-content: center;
+}
+
+.centro .acoes > button {
+  flex: 1 1 100%;
+}
+
+/* =====================================================
+   LOGIN + CADASTRO
+   <div class="auth">
+     <section class="cartao"> ...login...    </section>
+     <section class="cartao"> ...cadastro... </section>
+   </div>
+   Com um só formulário, use apenas um .cartao.
+   ===================================================== */
+
+/* centraliza o bloco na tela (horizontal e vertical) */
+.auth {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;          /* centro vertical */
+  justify-content: center;      /* centro horizontal */
+  gap: 20px;
+  width: 100%;
+  padding: clamp(24px, 5vw, 56px) var(--margem);
+  background:
+    radial-gradient(circle 520px at 50% 40%, rgba(251, 191, 36, 0.14), transparent 70%),
+    var(--azul-escuro);
+}
+
+/* o retângulo de cada formulário */
+.cartao {
+  flex: 1 1 340px;
+  max-width: 440px;
+  padding: clamp(24px, 4vw, 40px);
+  background: linear-gradient(160deg, var(--azul-card), #0d2147);
+  border: 1px solid var(--borda);
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.cartao h1,
+.cartao h2 {
+  text-align: center;
+  margin: 0 0 6px;
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  color: var(--branco);
+}
+
+.cartao > p {
+  text-align: center;
+  margin: 0 auto 6px;
+}
+
+/* campos e botão na largura do cartão, em uma coluna */
+.cartao form {
+  grid-template-columns: 1fr;
+  max-width: none;
+  margin-top: 22px;
+}
+
+.cartao form > button {
+  justify-self: stretch;
+  width: 100%;
+  min-width: 0;
+  position: static;
+  box-shadow: none;
+}
+
+/* o cartão de cadastro ganha destaque com borda amarela */
+.cartao.destacado {
+  border-color: rgba(251, 191, 36, 0.55);
+}
+
+/* links pequenos embaixo ("Esqueci a senha", "Já tenho conta") */
+.cartao .rodape-cartao {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+}
+
+/* =====================================================
+   MARCA: logo + nome + lema (topo do cartão de login)
+   ===================================================== */
+.marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.marca svg {
+  width: 96px;
+  height: auto;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 6px 18px rgba(251, 191, 36, 0.28));
+}
+
+.marca-nome {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--branco);
+}
+
+.marca-nome span {
+  color: var(--amarelo);
+}
+
+.lema {
+  margin: 10px auto 0;
+  max-width: 28ch;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+.lema strong {
+  color: var(--texto);
+  font-weight: 600;
+}
+
+/* cartão único de login: bem no meio da tela */
+.cartao.unico {
+  flex: 0 1 420px;
+  width: 100%;
+}
+
+/* =====================================================
+   AUTOMÁTICO: qualquer página com campo de senha (login/cadastro)
+   vira um cartão centralizado, com logo e lema, SEM mexer no HTML.
+   (Se a página já tiver <div class="marca">, usa a do HTML.)
+   ===================================================== */
+body:has(input[type="password"]) {
+  background:
+    radial-gradient(circle 520px at 50% 42%, rgba(251, 191, 36, 0.14), transparent 70%),
+    var(--azul-escuro);
+}
+
+/* se o .caixa estiver dentro de um <main>, o main centraliza */
+main:not(.caixa):has(.caixa input[type="password"]) {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px var(--margem);
+}
+
+/* o retângulo */
+body:has(input[type="password"]) .caixa:has(input[type="password"]) {
+  flex: 0 1 auto;
+  width: calc(100% - 2 * var(--margem));
+  max-width: 440px;
+  margin: auto;
+  padding: clamp(28px, 5vw, 44px);
+  background: linear-gradient(160deg, var(--azul-card), #0d2147);
+  border: 1px solid var(--borda);
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.caixa:has(input[type="password"]) h1,
+.caixa:has(input[type="password"]) h2 {
+  text-align: center;
+}
+
+.caixa:has(input[type="password"]) p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.caixa:has(input[type="password"]) form {
+  grid-template-columns: 1fr;
+  max-width: none;
+  text-align: left;
+}
+
+.caixa:has(input[type="password"]) form > button {
+  justify-self: stretch;
+  width: 100%;
+  min-width: 0;
+  position: static;
+  box-shadow: none;
+}
+
+/* logo no topo (só se a página não tiver .marca no HTML) */
+.caixa:has(input[type="password"]):not(:has(.marca))::before {
+  content: "";
+  display: block;
+  width: 96px;
+  height: 80px;
+  margin: 0 auto 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Cg stroke='%23FBBF24' stroke-width='5' stroke-linecap='round'%3E%3Cline x1='60' y1='4' x2='60' y2='16'/%3E%3Cline x1='30' y1='14' x2='37' y2='24'/%3E%3Cline x1='90' y1='14' x2='83' y2='24'/%3E%3Cline x1='12' y1='36' x2='23' y2='40'/%3E%3Cline x1='108' y1='36' x2='97' y2='40'/%3E%3C/g%3E%3Ccircle cx='60' cy='46' r='24' fill='%23FBBF24'/%3E%3Cpolygon points='28,92 44,58 112,58 96,92' fill='%232F5BD6'/%3E%3Cg stroke='%230B1B3B' stroke-width='2.5'%3E%3Cline x1='36' y1='75' x2='104' y2='75'/%3E%3Cline x1='62' y1='58' x2='52' y2='92'/%3E%3Cline x1='82' y1='58' x2='74' y2='92'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 6px 18px rgba(251, 191, 36, 0.28));
+}
+
+/* lema acima dos campos (só se a página não tiver .marca no HTML) */
+.caixa:has(input[type="password"]):not(:has(.marca)) form::before {
+  content: "O sol é para todos,\A a economia é para você.";
+  white-space: pre-line;
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--texto-suave);
+  margin-bottom: 6px;
 }

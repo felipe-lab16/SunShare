@@ -1,0 +1,43 @@
+<%- include('../partials/cabecalho') %>
+
+<section class="caixa">
+  <h1>Extrato Energético</h1>
+
+  <form method="GET" action="/extrato">
+    <label>Data de início
+      <input type="date" name="inicio" value="<%= inicio || '' %>">
+    </label>
+    <label>Data de fim
+      <input type="date" name="fim" value="<%= fim || '' %>">
+    </label>
+    <button>Filtrar</button>
+  </form>
+
+  <% if (!registros || registros.length === 0) { %>
+    <p>Sem dados para o período</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Mês</th>
+          <th>Consumo (kWh)</th>
+          <th>Gasto Total (R$)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% registros.forEach(r => { %>
+          <tr>
+            <td><%= r.mes %></td>
+            <td><%= r.kwh %> kWh</td>
+            <td>R$ <%= Number(r.gasto_total).toFixed(2) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+    <p><strong>Total kWh:</strong> <%= totalKwh %> kWh</p>
+    <p><strong>Total Valor:</strong> R$ <%= Number(totalValor).toFixed(2) %></p>
+  <% } %>
+</section>
+
+<%- include('../partials/rodape') %>

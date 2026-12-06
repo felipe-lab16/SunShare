@@ -1,0 +1,45 @@
+<%- include('../partials/cabecalho') %>
+
+<section class="caixa">
+  <h1>Geradores Contratados</h1>
+
+  <% if (!contratos || contratos.length === 0) { %>
+    <p>Nenhum contrato encontrado.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Gerador</th>
+          <th>Cidade</th>
+          <th>Início</th>
+          <th>Fim</th>
+          <th>Validade</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% contratos.forEach(c => { %>
+          <tr>
+            <td><%= c.gerador ? c.gerador.nome : '-' %></td>
+            <td><%= c.gerador ? c.gerador.cidade : '-' %></td>
+            <td><%= c.data_inicio %></td>
+            <td><%= c.data_final %></td>
+            <td><%= c.validade || '-' %></td>
+            <td><%= c.status %></td>
+            <td>
+              <form method="POST" action="/consumidor/contratos/<%= c.id %>/renovar" style="display:inline;">
+                <button>Renovar</button>
+              </form>
+              <form method="POST" action="/consumidor/contratos/<%= c.id %>/cancelar" style="display:inline;">
+                <button>Cancelar</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
+
+<%- include('../partials/rodape') %>

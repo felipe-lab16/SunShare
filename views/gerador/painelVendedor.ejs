@@ -1,0 +1,12 @@
+<%- include('../partials/cabecalho') %>
+
+<section class="caixa">
+  <h1>Painel de Vendedor</h1>
+
+  <p><strong>Excedente disponível:</strong> <%= painelVendedor ? painelVendedor.excedente_disponivel : 0 %> kWh</p>
+  <p><strong>Preço por kWh:</strong> R$ <%= painelVendedor ? Number(painelVendedor.preco_kwh).toFixed(2) : '0.00' %></p>
+
+  <p><a href="/gerador/informacoes">Alterar informações</a></p>
+</section>
+
+<%- include('../partials/rodape') %>

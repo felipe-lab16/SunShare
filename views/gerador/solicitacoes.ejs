@@ -1,0 +1,46 @@
+<%- include('../partials/cabecalho') %>
+
+<section class="caixa">
+  <h1>Solicitações Recebidas</h1>
+
+  <% if (!solicitacoes || solicitacoes.length === 0) { %>
+    <p>Nenhuma solicitação recebida.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Anúncio</th>
+          <th>Consumidor</th>
+          <th>Quantidade (kWh)</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% solicitacoes.forEach(s => { %>
+          <tr>
+            <td><%= s.anuncio ? s.anuncio.titulo : '-' %></td>
+            <td><%= s.consumidor ? s.consumidor.nome : '-' %></td>
+            <td><%= s.qtd_kwh %> kWh</td>
+            <td><%= s.status %></td>
+            <td>
+              <% if (s.status === 'pendente') { %>
+                <form method="POST" action="/gerador/solicitacoes/<%= s.id %>/aceitar" style="display:inline;">
+                  <input type="number" name="validade" min="1" placeholder="Validade (meses)">
+                  <button>Aceitar</button>
+                </form>
+                <form method="POST" action="/gerador/solicitacoes/<%= s.id %>/recusar" style="display:inline;">
+                  <button>Recusar</button>
+                </form>
+              <% } else { %>
+                -
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
+
+<%- include('../partials/rodape') %>
