@@ -7,9 +7,13 @@ exports.telaLogin = (req, res) => res.render('comum/login', { erro: null });
 
 exports.cadastrar = async (req, res) => {
   const { nome, email, senha, tipo, cidade } = req.body;
+  const email = (req.body.email || '').trim().toLowerCase();
   try {
     if (!nome || !email || !senha || !tipo) {
       return res.render('comum/cadastro', { erro: 'Preencha todos os campos obrigatórios' });
+    }
+    if (tipo !== 'consumidor' && tipo !== 'gerador') {
+      return res.render('comum/cadastro', { erro: 'Tipo de conta inválido' });
     }
     if (await Usuario.buscarPorEmail(email)) {
       return res.render('comum/cadastro', { erro: 'E-mail já cadastrado' });
