@@ -28,7 +28,8 @@ exports.cadastrar = async (req, res) => {
 
 exports.entrar = async (req, res) => {
   try {
-    const u = await Usuario.buscarPorEmail(req.body.email);
+    const email = (req.body.email || '').trim().toLowerCase();
+    const u = await Usuario.buscarPorEmail(email);
     if (!u || !bcrypt.compareSync(req.body.senha || '', u.senha)) {
       return res.render('comum/login', { erro: 'E-mail ou senha inválidos' });
     }
