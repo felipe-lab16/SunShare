@@ -1,0 +1,17 @@
+<%- include('../partials/cabecalho') %>
+
+<section class="caixa">
+  <h1>Alterar Informações de Venda</h1>
+
+  <form method="POST" action="/gerador/informacoes">
+    <label>Excedente disponível (kWh)
+      <input type="number" name="excedente_disponivel" step="0.01" min="0" value="<%= painelVendedor ? painelVendedor.excedente_disponivel : '' %>" required>
+    </label>
+    <label>Preço por kWh (R$)
+      <input type="number" name="preco_kwh" step="0.01" min="0" value="<%= painelVendedor ? painelVendedor.preco_kwh : '' %>" required>
+    </label>
+    <button>Salvar informações</button>
+  </form>
+</section>
+
+<%- include('../partials/rodape') %>

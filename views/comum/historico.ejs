@@ -1,0 +1,64 @@
+<%- include('../partials/cabecalho') %>
+
+<section class="caixa">
+  <h1>Histórico</h1>
+
+  <% const semTrocas = !trocas || trocas.length === 0; %>
+  <% const semConsumo = !consumo || consumo.length === 0; %>
+
+  <% if (semTrocas && semConsumo) { %>
+    <p>Histórico vazio</p>
+  <% } else { %>
+    <h2>Trocas / Contratos</h2>
+    <% if (semTrocas) { %>
+      <p>Histórico vazio</p>
+    <% } else { %>
+      <table>
+        <thead>
+          <tr>
+            <th>Outra Parte</th>
+            <th>Início</th>
+            <th>Fim</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% trocas.forEach(t => { %>
+            <tr>
+              <td><%= t.outro ? t.outro.nome : '-' %></td>
+              <td><%= t.data_inicio %></td>
+              <td><%= t.data_final %></td>
+              <td><%= t.status %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+
+    <h2>Consumo</h2>
+    <% if (semConsumo) { %>
+      <p>Histórico vazio</p>
+    <% } else { %>
+      <table>
+        <thead>
+          <tr>
+            <th>Mês</th>
+            <th>kWh</th>
+            <th>Gasto Total (R$)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% consumo.forEach(c => { %>
+            <tr>
+              <td><%= c.mes %></td>
+              <td><%= c.kwh %> kWh</td>
+              <td>R$ <%= Number(c.gasto_total).toFixed(2) %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  <% } %>
+</section>
+
+<%- include('../partials/rodape') %>

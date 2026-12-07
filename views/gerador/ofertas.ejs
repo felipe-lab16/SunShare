@@ -1,0 +1,38 @@
+<%- include('../partials/cabecalho') %>
+
+<section class="caixa">
+  <h1>Ofertas Enviadas</h1>
+
+  <% if (!ofertas || ofertas.length === 0) { %>
+    <p>Nenhuma oferta enviada.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Consumidor</th>
+          <th>Valor (R$)</th>
+          <th>Mensagem</th>
+          <th>Data</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% ofertas.forEach(o => { %>
+          <tr>
+            <td><%= o.outro ? o.outro.nome : '-' %></td>
+            <td>R$ <%= Number(o.valor).toFixed(2) %></td>
+            <td><%= o.mensagem %></td>
+            <td><%= o.data_publicacao %></td>
+            <td>
+              <form method="POST" action="/gerador/ofertas/<%= o.id %>/excluir">
+                <button>Excluir</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
+
+<%- include('../partials/rodape') %>

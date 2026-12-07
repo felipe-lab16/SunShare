@@ -1,0 +1,20 @@
+<%- include('../partials/cabecalho') %>
+
+<section class="caixa">
+  <h1>Enviar Oferta</h1>
+
+  <p><strong>Consumidor:</strong> <%= consumidor.nome %></p>
+
+  <form method="POST" action="/gerador/ofertas">
+    <input type="hidden" name="consumidor_id" value="<%= consumidor.id %>">
+    <label>Valor (R$)
+      <input type="number" name="valor" step="0.01" min="0" required>
+    </label>
+    <label>Mensagem
+      <textarea name="mensagem" required></textarea>
+    </label>
+    <button>Enviar oferta</button>
+  </form>
+</section>
+
+<%- include('../partials/rodape') %>

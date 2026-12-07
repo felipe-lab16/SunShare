@@ -1,14 +1,51 @@
 <%- include('../partials/cabecalho') %>
+<%- include('../partials/icones') %>
 
-<section class="caixa">
-  <h1>Entrar</h1>
-  <% if (erro) { %><p class="erro"><%= erro %></p><% } %>
-  <form method="POST" action="/login">
-    <label>E-mail <input name="email" type="email" required></label>
-    <label>Senha <input name="senha" type="password" required></label>
-    <button>Entrar</button>
-  </form>
-  <p>Não tem conta? <a href="/cadastro">Cadastre-se</a></p>
+<section class="login-pagina">
+
+  <%- include('../partials/hero') %>
+
+  <div class="login-card">
+
+    <div class="abas">
+      <a class="aba ativa" href="/login"><svg class="icone"><use href="#i-user"/></svg> Entrar</a>
+      <a class="aba" href="/cadastro"><svg class="icone"><use href="#i-user-plus"/></svg> Cadastrar</a>
+    </div>
+
+    <h2>Bem-vindo de volta!</h2>
+    <p>Faça login para continuar compartilhando energia.</p>
+
+    <% if (erro) { %><p class="erro"><%= erro %></p><% } %>
+
+    <form method="POST" action="/login">
+      <div class="campo">
+        <svg class="icone"><use href="#i-mail"/></svg>
+        <input name="email" type="email" placeholder="Seu e-mail" aria-label="E-mail" required>
+      </div>
+
+      <div class="campo com-olho">
+        <svg class="icone"><use href="#i-lock"/></svg>
+        <input name="senha" type="password" placeholder="Sua senha" aria-label="Senha" required>
+        <button type="button" class="olho" aria-label="Mostrar senha"><svg class="icone"><use href="#i-eye"/></svg></button>
+      </div>
+
+      <button type="submit"><svg class="icone"><use href="#i-login"/></svg> Entrar</button>
+    </form>
+
+    <p class="rodape-card">Não tem conta? <a href="/cadastro">Cadastre-se</a></p>
+  </div>
+
 </section>
+
+<script>
+  document.querySelectorAll('.olho').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const campo = btn.parentElement.querySelector('input');
+      const mostrar = campo.type === 'password';
+      campo.type = mostrar ? 'text' : 'password';
+      btn.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
+    });
+  });
+</script>
 
 <%- include('../partials/rodape') %>

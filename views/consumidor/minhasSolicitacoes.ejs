@@ -1,0 +1,30 @@
+<%- include('../partials/cabecalho') %>
+
+<section class="caixa">
+  <h1>Minhas Solicitações</h1>
+
+  <% if (!solicitacoes || solicitacoes.length === 0) { %>
+    <p>Nenhuma solicitação enviada.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Anúncio</th>
+          <th>Quantidade (kWh)</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% solicitacoes.forEach(s => { %>
+          <tr>
+            <td><%= s.anuncio ? s.anuncio.titulo : '-' %></td>
+            <td><%= s.qtd_kwh %> kWh</td>
+            <td><%= s.status %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
+
+<%- include('../partials/rodape') %>

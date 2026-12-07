@@ -1,0 +1,16 @@
+<%- include('../partials/cabecalho') %>
+
+<section class="caixa">
+  <h1>Meu Perfil</h1>
+
+  <p><strong>Nome:</strong> <%= dados.nome %></p>
+  <p><strong>E-mail:</strong> <%= dados.email %></p>
+  <p><strong>Cidade:</strong> <%= dados.cidade || '-' %></p>
+  <p><strong>Telefone:</strong> <%= perfil && perfil.telefone ? perfil.telefone : '-' %></p>
+  <p><strong>Endereço:</strong> <%= perfil && perfil.endereco ? perfil.endereco : '-' %></p>
+  <p><strong>Descrição:</strong> <%= perfil && perfil.descricao ? perfil.descricao : '-' %></p>
+
+  <p><a href="/consumidor/perfil/alterar">Alterar informações</a></p>
+</section>
+
+<%- include('../partials/rodape') %>

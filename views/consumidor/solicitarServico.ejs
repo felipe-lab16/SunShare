@@ -1,0 +1,33 @@
+<%- include('../partials/cabecalho') %>
+
+<section class="caixa">
+  <h1>Solicitar Serviço</h1>
+
+  <h2><%= anuncio.titulo %></h2>
+  <p><%= anuncio.descricao %></p>
+
+  <% if (anuncio.plano) { %>
+    <p><strong>Plano:</strong> <%= anuncio.plano.nome %></p>
+    <p><strong>Capacidade:</strong> <%= anuncio.plano.capacidade_kwh %> kWh</p>
+    <p><strong>Preço:</strong> R$ <%= Number(anuncio.plano.preco_plano).toFixed(2) %></p>
+  <% } %>
+
+  <h3>Dados do Gerador</h3>
+  <p><strong>Nome:</strong> <%= gerador.nome %></p>
+  <p><strong>Cidade:</strong> <%= gerador.cidade || '-' %></p>
+  <% if (perfil) { %>
+    <p><strong>Telefone:</strong> <%= perfil.telefone || '-' %></p>
+    <p><strong>Endereço:</strong> <%= perfil.endereco || '-' %></p>
+    <p><strong>Descrição:</strong> <%= perfil.descricao || '-' %></p>
+  <% } %>
+
+  <form method="POST" action="/consumidor/solicitacoes">
+    <input type="hidden" name="anuncio_id" value="<%= anuncio.id %>">
+    <label>Quantidade desejada (kWh)
+      <input type="number" name="qtd_kwh" min="1" required>
+    </label>
+    <button>Enviar solicitação</button>
+  </form>
+</section>
+
+<%- include('../partials/rodape') %>

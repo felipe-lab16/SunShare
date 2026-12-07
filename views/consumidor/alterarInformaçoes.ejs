@@ -1,0 +1,26 @@
+<%- include('../partials/cabecalho') %>
+
+<section class="caixa">
+  <h1>Alterar Informações</h1>
+
+  <form method="POST" action="/consumidor/perfil/alterar">
+    <label>Nome
+      <input name="nome" value="<%= dados.nome || '' %>" required>
+    </label>
+    <label>Cidade
+      <input name="cidade" value="<%= dados.cidade || '' %>">
+    </label>
+    <label>Telefone
+      <input name="telefone" value="<%= perfil && perfil.telefone ? perfil.telefone : '' %>">
+    </label>
+    <label>Endereço
+      <input name="endereco" value="<%= perfil && perfil.endereco ? perfil.endereco : '' %>">
+    </label>
+    <label>Descrição
+      <textarea name="descricao"><%= perfil && perfil.descricao ? perfil.descricao : '' %></textarea>
+    </label>
+    <button>Salvar alterações</button>
+  </form>
+</section>
+
+<%- include('../partials/rodape') %>

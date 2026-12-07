@@ -1,0 +1,32 @@
+<%- include('../partials/cabecalho') %>
+
+<section class="caixa">
+  <h1>Painéis Consumidos</h1>
+
+  <% if (!paineis || paineis.length === 0) { %>
+    <p>Sem painéis associados</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Capacidade</th>
+          <th>Status</th>
+          <th>Gerador</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% paineis.forEach(p => { %>
+          <tr>
+            <td><%= p.id %></td>
+            <td><%= p.capacidade %> kWh</td>
+            <td><%= p.status %></td>
+            <td><%= p.gerador ? p.gerador.nome : '-' %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
+
+<%- include('../partials/rodape') %>

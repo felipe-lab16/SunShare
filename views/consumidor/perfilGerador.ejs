@@ -1,0 +1,40 @@
+<%- include('../partials/cabecalho') %>
+
+<section class="caixa">
+  <h1>Perfil do Gerador</h1>
+
+  <p><strong>Nome:</strong> <%= gerador.nome %></p>
+  <p><strong>Cidade:</strong> <%= gerador.cidade || '-' %></p>
+
+  <% if (perfil) { %>
+    <p><strong>Telefone:</strong> <%= perfil.telefone || '-' %></p>
+    <p><strong>Endereço:</strong> <%= perfil.endereco || '-' %></p>
+    <p><strong>Descrição:</strong> <%= perfil.descricao || '-' %></p>
+  <% } %>
+
+  <h2>Anúncios</h2>
+  <% if (!anuncios || anuncios.length === 0) { %>
+    <p>Nenhum anúncio disponível.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Descrição</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% anuncios.forEach(a => { %>
+          <tr>
+            <td><%= a.titulo %></td>
+            <td><%= a.descricao || '-' %></td>
+            <td><a href="/consumidor/solicitar/<%= a.id %>">Solicitar serviço</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
+
+<%- include('../partials/rodape') %>

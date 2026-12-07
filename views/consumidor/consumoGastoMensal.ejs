@@ -1,0 +1,30 @@
+<%- include('../partials/cabecalho') %>
+
+<section class="caixa">
+  <h1>Consumo e Gasto Mensal</h1>
+
+  <% if (!resumo || resumo.length === 0) { %>
+    <p>Sem registros</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Mês</th>
+          <th>Consumo (kWh)</th>
+          <th>Gasto Total (R$)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% resumo.forEach(r => { %>
+          <tr>
+            <td><%= r.mes %></td>
+            <td><%= r.kwh %> kWh</td>
+            <td>R$ <%= Number(r.gasto_total).toFixed(2) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
+
+<%- include('../partials/rodape') %>

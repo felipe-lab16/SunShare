@@ -1,0 +1,18 @@
+<%- include('../partials/cabecalho') %>
+
+<section class="caixa">
+  <h1>Perfil do Comprador</h1>
+
+  <p><strong>Nome:</strong> <%= consumidor.nome %></p>
+  <p><strong>Cidade:</strong> <%= consumidor.cidade || '-' %></p>
+
+  <% if (perfil) { %>
+    <p><strong>Telefone:</strong> <%= perfil.telefone || '-' %></p>
+    <p><strong>Endereço:</strong> <%= perfil.endereco || '-' %></p>
+    <p><strong>Descrição:</strong> <%= perfil.descricao || '-' %></p>
+  <% } %>
+
+  <p><a href="/gerador/ofertas/nova/<%= consumidor.id %>">Enviar oferta</a></p>
+</section>
+
+<%- include('../partials/rodape') %>

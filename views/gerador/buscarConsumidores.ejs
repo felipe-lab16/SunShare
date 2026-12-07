@@ -1,0 +1,37 @@
+<%- include('../partials/cabecalho') %>
+
+<section class="caixa">
+  <h1>Buscar Consumidores</h1>
+
+  <form method="GET" action="/gerador/consumidores">
+    <label>Buscar por nome ou cidade
+      <input name="busca" value="<%= busca || '' %>">
+    </label>
+    <button>Buscar</button>
+  </form>
+
+  <% if (!consumidores || consumidores.length === 0) { %>
+    <p>Nenhum consumidor encontrado.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Cidade</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% consumidores.forEach(c => { %>
+          <tr>
+            <td><%= c.nome %></td>
+            <td><%= c.cidade || '-' %></td>
+            <td><a href="/gerador/consumidores/<%= c.id %>">Ver perfil</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
+
+<%- include('../partials/rodape') %>
