@@ -1,22 +1,69 @@
 <%- include('../partials/cabecalho') %>
+<%- include('../partials/icones') %>
 
-<section class="caixa">
-  <h1>Criar conta</h1>
-  <% if (erro) { %><p class="erro"><%= erro %></p><% } %>
-  <form method="POST" action="/cadastro">
-    <label>Nome <input name="nome" required></label>
-    <label>E-mail <input name="email" type="email" required></label>
-    <label>Senha <input name="senha" type="password" required></label>
-    <label>Cidade <input name="cidade"></label>
-    <label>Tipo de conta
-      <select name="tipo" required>
-        <option value="consumidor">Consumidor (quero comprar energia)</option>
-        <option value="gerador">Gerador (quero vender energia)</option>
-      </select>
-    </label>
-    <button>Cadastrar</button>
-  </form>
-  <p>Já tem conta? <a href="/login">Entrar</a></p>
+<section class="login-pagina">
+
+  <%- include('../partials/hero') %>
+
+  <div class="login-card">
+
+    <div class="abas">
+      <a class="aba" href="/login"><svg class="icone"><use href="#i-user"/></svg> Entrar</a>
+      <a class="aba ativa" href="/cadastro"><svg class="icone"><use href="#i-user-plus"/></svg> Cadastrar</a>
+    </div>
+
+    <h2>Crie sua conta</h2>
+    <p>Cadastre-se e comece a compartilhar energia.</p>
+
+    <% if (erro) { %><p class="erro"><%= erro %></p><% } %>
+
+    <form method="POST" action="/cadastro">
+      <div class="campo">
+        <svg class="icone"><use href="#i-user"/></svg>
+        <input name="nome" placeholder="Seu nome" aria-label="Nome" required>
+      </div>
+
+      <div class="campo">
+        <svg class="icone"><use href="#i-mail"/></svg>
+        <input name="email" type="email" placeholder="Seu e-mail" aria-label="E-mail" required>
+      </div>
+
+      <div class="campo com-olho">
+        <svg class="icone"><use href="#i-lock"/></svg>
+        <input name="senha" type="password" placeholder="Crie uma senha" aria-label="Senha" required>
+        <button type="button" class="olho" aria-label="Mostrar senha"><svg class="icone"><use href="#i-eye"/></svg></button>
+      </div>
+
+      <div class="campo">
+        <svg class="icone"><use href="#i-pin"/></svg>
+        <input name="cidade" placeholder="Sua cidade" aria-label="Cidade">
+      </div>
+
+      <div class="campo">
+        <svg class="icone"><use href="#i-people"/></svg>
+        <select name="tipo" aria-label="Tipo de conta" required>
+          <option value="consumidor">Consumidor (quero comprar energia)</option>
+          <option value="gerador">Gerador (quero vender energia)</option>
+        </select>
+      </div>
+
+      <button type="submit"><svg class="icone"><use href="#i-user-plus"/></svg> Cadastrar</button>
+    </form>
+
+    <p class="rodape-card">Já tem conta? <a href="/login">Entrar</a></p>
+  </div>
+
 </section>
+
+<script>
+  document.querySelectorAll('.olho').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const campo = btn.parentElement.querySelector('input');
+      const mostrar = campo.type === 'password';
+      campo.type = mostrar ? 'text' : 'password';
+      btn.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
+    });
+  });
+</script>
 
 <%- include('../partials/rodape') %>

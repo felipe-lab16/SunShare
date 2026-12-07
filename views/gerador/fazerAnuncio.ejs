@@ -27,6 +27,17 @@
     <label>Descrição
       <textarea name="descricao" required></textarea>
     </label>
+
+    <label>Bairro onde você mora *
+      <input name="bairro" placeholder="Ex.: Adrianópolis" required>
+      <small class="dica">Obrigatório. Os consumidores usam o bairro para encontrar geradores perto deles.</small>
+    </label>
+
+    <label>Ponto de referência (opcional)
+      <input name="ponto_referencia" placeholder="Ex.: Próximo à padaria Boa Vista">
+      <small class="dica">Ajuda o consumidor a localizar você.</small>
+    </label>
+
     <% if (typeof planos !== 'undefined' && planos.length > 0) { %>
       <label>Plano
         <select name="plano_id" required>
@@ -56,7 +67,7 @@
         <% anuncios.forEach(a => { %>
           <tr>
             <td><%= a.titulo %></td>
-            <td><%= a.descricao || '-' %></td>
+            <td class="texto-quebrado"><%= a.descricao || '-' %></td>
             <td><%= a.plano ? a.plano.nome : '-' %></td>
           </tr>
         <% }) %>

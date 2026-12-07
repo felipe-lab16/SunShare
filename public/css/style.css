@@ -674,7 +674,7 @@ body:has(input[type="password"]) .caixa:has(input[type="password"]) {
 
 /* lema acima dos campos (só se a página não tiver .marca no HTML) */
 .caixa:has(input[type="password"]):not(:has(.marca)) form::before {
-  content: "O sol é para todos,\A a economia é para você.";
+  content: "Iluminando caminhos,\A compartilhando o futuro.";
   white-space: pre-line;
   grid-column: 1 / -1;
   text-align: center;
@@ -682,4 +682,498 @@ body:has(input[type="password"]) .caixa:has(input[type="password"]) {
   line-height: 1.5;
   color: var(--texto-suave);
   margin-bottom: 6px;
+}
+
+/* observação pequena embaixo dos campos */
+.dica {
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--texto-suave);
+}
+
+/* mostra as quebras de linha da descrição (bairro e referência) */
+.texto-quebrado {
+  white-space: pre-line;
+}
+
+/* =====================================================
+   BOTÕES: NOVO VISUAL (inspirado no layout de login)
+   - button / .btn ........ principal (amarelo com brilho)
+   - .btn-contorno ........ contorno branco (secundário)
+   - .btn-azul ............ terciário (azul)
+   - .btn-pequeno ......... versão compacta
+   - .btn-bloco ........... largura total
+   Funciona em <button> e em <a class="btn">.
+   ===================================================== */
+[hidden] { display: none !important; }
+
+button, .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 30px;
+  background: linear-gradient(180deg, #fdcd45 0%, #f5a908 100%);
+  color: #1a1405;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(251, 191, 36, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+}
+
+button:hover, .btn:hover {
+  filter: brightness(1.07);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(251, 191, 36, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+button:active, .btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+a.btn, a.btn:hover { color: #1a1405; }
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.4);
+  transform: none;
+}
+
+.btn .icone, button .icone { width: 20px; height: 20px; flex: none; }
+
+/* contorno branco (substitui o antigo .secundario) */
+button.secundario, a.secundario, .botao-secundario,
+.btn-contorno, button.btn-contorno {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--branco);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  box-shadow: none;
+}
+
+button.secundario:hover, a.secundario:hover, .botao-secundario:hover,
+.btn-contorno:hover, button.btn-contorno:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--branco);
+  box-shadow: none;
+  filter: none;
+}
+
+a.btn-contorno, a.btn-contorno:hover { color: var(--branco); }
+
+/* azul (ex.: "Enviar mensagem") */
+.btn-azul, button.btn-azul {
+  background: linear-gradient(180deg, #2a4fb8, var(--azul-medio));
+  color: var(--branco);
+  box-shadow: 0 10px 24px rgba(30, 58, 138, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+a.btn-azul, a.btn-azul:hover { color: var(--branco); }
+
+.btn-pequeno { min-height: 38px; padding: 8px 18px; font-size: 0.85rem; gap: 6px; }
+.btn-bloco { width: 100%; }
+
+/* =====================================================
+   CABEÇALHO ESTILO SITE: logo | links | botão "Entrar"
+   ===================================================== */
+header .marca-topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: none;
+  color: var(--branco);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+header .marca-topo:hover { border: none; color: var(--branco); }
+header .marca-topo span { color: var(--amarelo); }
+header .marca-topo svg { width: 46px; height: 38px; }
+
+.nav-principal {
+  display: flex;
+  gap: clamp(16px, 3vw, 40px);
+  margin: 0 auto 0 clamp(24px, 5vw, 72px);
+}
+
+header .nav-principal a {
+  padding: 8px 2px;
+  color: var(--texto);
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+}
+
+header .nav-principal a:hover,
+header .nav-principal a.ativo {
+  color: var(--branco);
+  border-bottom-color: var(--amarelo);
+}
+
+header .btn-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 22px;
+  color: var(--amarelo);
+  font-weight: 600;
+  background: rgba(251, 191, 36, 0.06);
+  border: 1.5px solid var(--amarelo);
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s;
+}
+
+header .btn-header:hover {
+  background: var(--amarelo);
+  color: #1a1405;
+  border: 1.5px solid var(--amarelo);
+}
+
+header .btn-header .icone { width: 18px; height: 18px; }
+
+@media (max-width: 759px) {
+  .nav-principal { display: none; }
+}
+
+/* =====================================================
+   ÍCONES (SVG inline)
+   ===================================================== */
+.icone {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* =====================================================
+   PÁGINA DE LOGIN: hero à esquerda + cartão de vidro à direita
+   ===================================================== */
+body.pagina-login,
+body.pagina-login:has(input[type="password"]) {
+  background:
+    radial-gradient(ellipse 900px 600px at 0% 0%, rgba(251, 191, 36, 0.2), transparent 60%),
+    radial-gradient(ellipse 800px 520px at 100% 100%, rgba(30, 58, 138, 0.55), transparent 60%),
+    linear-gradient(180deg, #071433 0%, #0b1b3b 60%, #0a2150 100%);
+  /* para usar uma foto: --foto-fundo: url("/img/casa.jpg") e descomente abaixo
+  background-image: var(--foto-fundo), ...; */
+}
+
+.login-pagina {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+  padding: clamp(28px, 5vw, 64px) var(--margem);
+}
+
+/* hero */
+.hero-logo { display: flex; align-items: center; gap: 16px; }
+.hero-logo svg { width: clamp(80px, 9vw, 120px); height: auto; filter: drop-shadow(0 8px 24px rgba(251, 191, 36, 0.3)); }
+.hero-nome { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 700; line-height: 1; color: var(--branco); }
+.hero-nome span, .hero h1 span { color: var(--amarelo); }
+.hero h1 { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.2; margin: 24px 0 14px; }
+.hero p { font-size: 1.05rem; max-width: 48ch; }
+
+.diferenciais { display: flex; flex-wrap: wrap; gap: clamp(16px, 3vw, 40px); margin-top: 32px; }
+
+.diferencial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 96px;
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  color: var(--texto);
+}
+
+.icone-circulo {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  color: var(--amarelo);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--borda);
+}
+
+.icone-circulo .icone { width: 26px; height: 26px; }
+
+/* cartão de vidro */
+.login-card {
+  width: 100%;
+  max-width: 480px;
+  justify-self: end;
+  padding: clamp(24px, 4vw, 40px);
+  background: linear-gradient(160deg, rgba(30, 58, 138, 0.55), rgba(11, 27, 59, 0.72));
+  border: 1px solid var(--borda);
+  border-radius: 32px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.login-card h2 { margin: 0 0 6px; font-size: 1.6rem; text-align: center; }
+.login-card p { margin-left: auto; margin-right: auto; }
+
+/* abas Entrar / Cadastrar */
+.abas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.abas .aba {
+  background: none;
+  box-shadow: none;
+  color: var(--texto-suave);
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  min-height: 54px;
+  font-size: 1.05rem;
+  filter: none;
+  transform: none;
+}
+
+.abas .aba:hover { background: none; color: var(--branco); box-shadow: none; filter: none; transform: none; }
+.abas .aba[aria-selected="true"] { color: var(--branco); border-bottom-color: var(--amarelo); }
+
+/* formulário dentro do cartão */
+.login-card form {
+  grid-template-columns: 1fr;
+  max-width: none;
+  gap: 16px;
+  margin-top: 22px;
+  text-align: left;
+}
+
+.login-card form > button {
+  justify-self: stretch;
+  width: 100%;
+  min-width: 0;
+  position: static;
+}
+
+/* campos com ícone, em formato de pílula */
+.campo { position: relative; }
+
+.campo > .icone {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  color: var(--texto-suave);
+  pointer-events: none;
+}
+
+.campo input {
+  min-height: 54px;
+  padding-left: 50px;
+  border-radius: 999px;
+  background: rgba(8, 20, 46, 0.55);
+}
+
+.campo.com-olho input { padding-right: 56px; }
+
+.campo .olho {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  color: var(--texto-suave);
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.campo .olho:hover,
+.campo .olho:active {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--branco);
+  transform: translateY(-50%);
+  filter: none;
+  box-shadow: none;
+}
+
+.campo .olho .icone { width: 20px; height: 20px; }
+
+/* lembrar de mim / esqueceu a senha */
+.linha-opcoes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.88rem;
+}
+
+.lembrar {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  flex: none;
+  accent-color: var(--amarelo);
+}
+
+.linha-opcoes a, .rodape-card a { color: var(--amarelo); font-weight: 500; text-decoration: none; }
+.linha-opcoes a:hover, .rodape-card a:hover { text-decoration: underline; }
+
+/* separador "ou" */
+.divisor {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.divisor::before, .divisor::after { content: ""; flex: 1; height: 1px; background: var(--borda); }
+
+.rodape-card { margin: 22px auto 0; font-size: 0.9rem; max-width: none; text-align: center; }
+
+@media (max-width: 899px) {
+  .login-pagina { grid-template-columns: 1fr; }
+  .login-card { justify-self: center; }
+  .hero { text-align: center; }
+  .hero-logo { justify-content: center; }
+  .hero p, .diferenciais { display: none; }
+}
+
+/* =====================================================
+   LOGIN / CADASTRO nas views .ejs do projeto
+   ===================================================== */
+body:has(.login-pagina),
+body:has(.login-pagina):has(input[type="password"]) {
+  background:
+    radial-gradient(ellipse 900px 600px at 0% 0%, rgba(251, 191, 36, 0.2), transparent 60%),
+    radial-gradient(ellipse 800px 520px at 100% 100%, rgba(30, 58, 138, 0.55), transparent 60%),
+    linear-gradient(180deg, #071433 0%, #0b1b3b 60%, #0a2150 100%);
+}
+
+/* abas que são links (/login e /cadastro) */
+.abas a.aba {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 12px;
+  margin-bottom: -1px;
+  color: var(--texto-suave);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.abas a.aba:hover { color: var(--branco); }
+.abas a.aba.ativa { color: var(--branco); border-bottom-color: var(--amarelo); }
+
+/* select em pílula, igual aos campos */
+.campo select {
+  min-height: 54px;
+  padding-left: 50px;
+  border-radius: 999px;
+  background: rgba(8, 20, 46, 0.55);
+}
+
+/* mensagem de erro */
+.login-card .erro {
+  margin: 18px 0 0;
+  padding: 12px 16px;
+  max-width: none;
+  font-size: 0.9rem;
+  text-align: center;
+  color: #fecaca;
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  border-radius: 14px;
+}
+
+/* =====================================================
+   LOGIN/CADASTRO MAIS CENTRALIZADO
+   Bloco com largura máxima, no meio da tela, tudo alinhado ao centro
+   ===================================================== */
+.login-pagina {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  gap: clamp(32px, 5vw, 72px);
+  align-content: center;        /* centro vertical */
+}
+
+.hero { text-align: center; }
+.hero-logo { justify-content: center; }
+.hero p { margin-left: auto; margin-right: auto; }
+.diferenciais { justify-content: center; }
+
+.login-card { justify-self: center; }
+
+/* Variante opcional: tudo em UMA coluna, hero em cima e cartão embaixo.
+   Use: <section class="login-pagina coluna"> */
+.login-pagina.coluna {
+  grid-template-columns: 1fr;
+  max-width: 520px;
+}
+.login-pagina.coluna .hero p,
+.login-pagina.coluna .diferenciais { display: none; }
+
+/* =====================================================
+   LOGIN: LOGO/HERO À ESQUERDA, CARTÃO À DIREITA
+   ===================================================== */
+@media (min-width: 900px) {
+  .login-pagina,
+  .login-pagina.coluna {
+    max-width: 1280px;
+    grid-template-columns: minmax(0, 1.1fr) minmax(360px, 0.9fr);
+    align-items: center;
+  }
+
+  .login-pagina .hero {
+    order: 1;
+    text-align: left;
+  }
+
+  .login-pagina .login-card {
+    order: 2;
+    justify-self: end;          /* cartão colado à direita */
+  }
+
+  .login-pagina .hero-logo { justify-content: flex-start; }
+  .login-pagina .hero p { margin-left: 0; margin-right: 0; }
+  .login-pagina .diferenciais { justify-content: flex-start; }
+
+  /* no modo .coluna, mantém o texto e os destaques visíveis nas duas colunas */
+  .login-pagina.coluna .hero p { display: block; }
+  .login-pagina.coluna .diferenciais { display: flex; }
 }
