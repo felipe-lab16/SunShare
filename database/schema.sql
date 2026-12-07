@@ -1,6 +1,7 @@
 --estrutura do banco
-create table if not exists usuario (
-  id     bigint generated always as identity primary key,
+
+create table usuario (
+  id     serial primary key,
   nome   text not null,
   email  text not null unique,
   senha  text not null,
@@ -8,8 +9,8 @@ create table if not exists usuario (
   cidade text
 );
 
-create table if not exists perfil (
-  usuario_id        bigint primary key references usuario(id) on delete cascade,
+create table perfil (
+  usuario_id        integer primary key references usuario(id),
   telefone          text,
   endereco          text,
   descricao         text,
@@ -17,69 +18,82 @@ create table if not exists perfil (
   energia_consumida numeric default 0
 );
 
-create table if not exists painel_vendedor (
-  gerador_id           bigint primary key references usuario(id) on delete cascade,
-  excedente_disponivel numeric not null default 0 check (excedente_disponivel >= 0),
-  preco_kwh            numeric not null default 0 check (preco_kwh >= 0)
+create table painel_vendedor (
+  gerador_id           integer primary key references usuario(id),
+  excedente_disponivel numeric default 0,
+  preco_kwh            numeric default 0
 );
 
-create table if not exists plano (
-  id             bigint generated always as identity primary key,
-  gerador_id     bigint not null references usuario(id) on delete cascade,
+create table plano (
+  id             serial primary key,
+  gerador_id     integer not null references usuario(id),
   nome           text not null,
-  capacidade_kwh numeric not null check (capacidade_kwh > 0),
-  preco_plano    numeric not null check (preco_plano > 0)
+  capacidade_kwh numeric not null,
+  preco_plano    numeric not null
 );
 
-create table if not exists anuncio (
-  id              bigint generated always as identity primary key,
-  gerador_id      bigint not null references usuario(id) on delete cascade,
-  plano_id        bigint not null references plano(id),
-  titulo          text not null,
+create table anuncio (
+  id              serial primary key,
+  gerador_id      integer not null references usuario(id),
+  ativo           boolean default true,
+  plano_id        integer references plano(id),
+  titulo          text not null default '',
   descricao       text,
-  data_publicacao timestamptz not null default now(),
-  ativo           boolean not null default true
+  data_publicacao date default current_date
 );
 
-create table if not exists solicitacao (
-  id            bigint generated always as identity primary key,
-  consumidor_id bigint not null references usuario(id) on delete cascade,
-  anuncio_id    bigint not null references anuncio(id) on delete cascade,
-  qtd_kwh       numeric not null check (qtd_kwh > 0),
-  status        text not null default 'pendente' check (status in ('pendente', 'aceita', 'recusada'))
+create table solicitacao (
+  id            serial primary key,
+  consumidor_id integer not null references usuario(id),
+  anuncio_id    integer not null references anuncio(id),
+  qtd_kwh       numeric not null,
+  status        text default 'pendente' check (status in ('pendente', 'aceita', 'recusada'))
 );
 
-create table if not exists contrato (
-  id             bigint generated always as identity primary key,
-  solicitacao_id bigint references solicitacao(id),
-  consumidor_id  bigint not null references usuario(id) on delete cascade,
-  gerador_id     bigint not null references usuario(id) on delete cascade,
-  data_inicio    date not null,
-  data_final     date not null,
-  validade       integer not null default 12,
-  status         text not null default 'ativo' check (status in ('ativo', 'cancelado'))
+create table contrato (
+  id             serial primary key,
+  solicitacao_id integer not null references solicitacao(id),
+  data_inicio    date default current_date,
+  status         text default 'ativo',
+  consumidor_id  integer references usuario(id),
+  gerador_id     integer references usuario(id),
+  data_final     date,
+  validade       integer default 12
 );
 
-create table if not exists consumo (
-  id          bigint generated always as identity primary key,
-  contrato_id bigint not null references contrato(id) on delete cascade,
+create table consumo (
+  id          serial primary key,
+  contrato_id integer not null references contrato(id),
   mes         date not null,
-  kwh         numeric not null check (kwh > 0),
+  kwh         numeric not null,
   gasto_total numeric default 0
 );
 
-create table if not exists oferta (
-  id              bigint generated always as identity primary key,
-  gerador_id      bigint not null references usuario(id) on delete cascade,
-  consumidor_id   bigint not null references usuario(id) on delete cascade,
-  valor           numeric not null check (valor > 0),
+create table oferta (
+  id              serial primary key,
+  gerador_id      integer not null references usuario(id),
+  consumidor_id   integer not null references usuario(id),
+  valor           numeric not null,
   mensagem        text,
-  data_publicacao timestamptz not null default now()
+  data_publicacao date default current_date
 );
 
-create table if not exists painel (
-  id         bigint generated always as identity primary key,
-  gerador_id bigint not null references usuario(id) on delete cascade,
-  capacidade numeric not null check (capacidade > 0),
-  status     text not null default 'disponivel' check (status in ('disponivel', 'alugado'))
+create table painel (
+  id         serial primary key,
+  gerador_id integer not null references usuario(id),
+  capacidade numeric not null,
+  status     text default 'disponivel' check (status in ('disponivel', 'alugado'))
 );
+
+-- RLS ligado e sem políticas: só a chave secreta (service_role), usada no
+-- servidor pelo .env, consegue ler e gravar. A chave pública não acessa nada.
+alter table usuario         enable row level security;
+alter table perfil          enable row level security;
+alter table painel_vendedor enable row level security;
+alter table plano           enable row level security;
+alter table anuncio         enable row level security;
+alter table solicitacao     enable row level security;
+alter table contrato        enable row level security;
+alter table consumo         enable row level security;
+alter table oferta          enable row level security;
+alter table painel          enable row level security;
